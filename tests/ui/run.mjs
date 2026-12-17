@@ -238,11 +238,11 @@ try {
     await pg.click('.shop-tile[data-id="brontes"]');
     await pg.waitForTimeout(150);
     const itemText = (await pg.textContent(".detail-signin-text")).trim();
-    check('ordinary item says exactly "Sign in to Purchase"', itemText === "Sign in to Purchase", itemText);
+    check("ordinary item explains the store is disabled", itemText === "Online store currently disabled. Items can be purchased in-game.", itemText);
     check("no purchase button is offered", (await pg.$$(".detail-purchase")).length === 0);
     check(
       "sign-in prompt links to the login page",
-      (await pg.getAttribute(".detail-signin a", "href")).startsWith("login.html")
+      (await pg.getAttribute(".detail-signin a", "href")) === null
     );
     check(
       "item description is still shown",
@@ -461,14 +461,14 @@ try {
   group("Account nav reflects the real session");
   {
     for (const [label, session, expected] of [
-      ["signed out -> login page", null, "login.html"],
-      ["signed in -> account page", fakeSession("55555555-5555-4555-8555-555555555555", "n@example.com"), "account.html"]
+      ["signed out -> Emporium", null, "emporion.html"],
+      ["signed in -> Emporium", fakeSession("55555555-5555-4555-8555-555555555555", "n@example.com"), "emporion.html"]
     ]) {
       const { ctx, pg } = await openPage(browser, "home.html", { session, state: baseState() });
       const href = await pg.getAttribute("[data-nav-account]", "href");
       check(`Account button ${label}`, href === expected, href);
       const label2 = (await pg.textContent("[data-nav-account]")).trim();
-      check("Account button is labelled Account", label2 === "Account", label2);
+      check("Emporium button is labelled Emporium", label2 === "Emporium", label2);
       await ctx.close();
     }
 
@@ -485,7 +485,7 @@ try {
     await pg.waitForTimeout(700);
     check(
       "a forged localStorage 'login' does not sign anyone in",
-      (await pg.getAttribute("[data-nav-account]", "href")) === "login.html"
+      (await pg.getAttribute("[data-nav-account]", "href")) === "emporion.html"
     );
     await ctx.close();
   }

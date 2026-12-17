@@ -312,7 +312,7 @@ that file.
 - Enable, provider **Cloudflare Turnstile**, and paste the **Secret Key**.
 
 Supabase now verifies the token itself on every signup and sign-in. That is why
-`login.html` also renders a widget — with CAPTCHA protection on, sign-in needs
+The former login page rendered a widget — with CAPTCHA protection on, sign-in needs
 a token too, and login would break without it.
 
 ---

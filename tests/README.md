@@ -43,7 +43,7 @@ them there.
 
 - **Signed out** — balance is exactly `0`; Favour category exists and leads;
   Favour is *not* preselected; an ordinary item says exactly
-  *"Sign in to Purchase"* with its description intact and no purchase button;
+  *"Online store currently disabled. Items can be purchased in-game."* with no purchase button;
   a Favour bundle explains an account is needed and starts no Stripe session;
   prices read `A$`, not a bare `$`.
 - **Signed in** — the balance is the figure from the database; Favour *is*

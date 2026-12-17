@@ -263,7 +263,7 @@
       card.hidden = true;
       loading.hidden = false;
       loadingText.textContent = "Taking you to the sign-in page…";
-      window.location.replace("login.html");
+      window.location.replace("emporion.html");
       return;
     }
 

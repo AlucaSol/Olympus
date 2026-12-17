@@ -98,14 +98,14 @@
      between "Login" and "Logout" while the session is being restored.        */
 
   function updateNav() {
-    var signedIn = !!state.user;
     document.querySelectorAll("[data-nav-account]").forEach(function (el) {
-      el.setAttribute("href", signedIn ? "account.html" : "login.html");
+      el.setAttribute("href", "emporium.html");
       el.setAttribute(
         "aria-label",
         signedIn ? "Account — signed in" : "Account — sign in"
       );
-      el.classList.toggle("is-signed-in", signedIn);
+      el.classList.remove("is-signed-in");
+      el.setAttribute("aria-label", "Emporium");
     });
   }
 

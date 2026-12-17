@@ -146,7 +146,7 @@ console.log("\nNavigation");
   const noAccount = pages.filter((p) => !read(p).includes("data-nav-account"));
   check("every page with a nav has an Account button", noAccount.length === 0, noAccount.join(", "));
 
-  // The nav's old markup specifically — login.html's own submit button is
+  // No page should expose a separate login action in the navigation.
   // allowed to say "Login", because that is the action it performs.
   const stillLogin = pages.filter((p) => /nav-login-btn|class="nav-login"/.test(code(p)));
   check("no page still shows the old Login nav button", stillLogin.length === 0, stillLogin.join(", "));
@@ -163,8 +163,8 @@ console.log("\nEmporion");
 {
   const js = read("js/emporion.js");
   const jsCode = code("js/emporion.js");
-  check('the sign-in prompt is exactly "Sign in to Purchase"',
-    js.includes('"Sign in to Purchase"') && !/Sign in to purchase\s*—\s*coming soon/i.test(js));
+  check("the shop is explicitly read-only",
+    js.includes("Online store currently disabled. Items can be purchased in-game."));
   check("the purchase confirmation says Favour, not Tribute",
     /wish to purchase/.test(js) && /" Favour\?"/.test(js));
   check("Favour is the first category", /\{ id: "favour"/.test(js.split("var CATALOGUE")[0]));

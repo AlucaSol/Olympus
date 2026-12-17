@@ -82,7 +82,7 @@
         );
         primary.textContent = "Sign up again";
         primary.setAttribute("href", "signup.html");
-        secondary.setAttribute("href", "login.html");
+        secondary.setAttribute("href", "emporion.html");
       });
     return;
   }
@@ -98,7 +98,7 @@
       true
     );
     primary.textContent = "Sign in";
-    primary.setAttribute("href", "login.html");
+    primary.setAttribute("href", "emporion.html");
     secondary.hidden = true;
   });
 

@@ -41,16 +41,7 @@
         </div>
       </div>
 
-      <div class="nav-drop has-current">
-        <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
-          Account
-          <svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="login.html" class="nav-link nav-account" data-nav-account>Account</a>
-          <a href="emporion.html" aria-current="page">Emporion</a>
-        </div>
-      </div>
+        <a href="emporion.html" class="nav-link nav-account" data-nav-account aria-current="page">Emporium</a>
 
       <div class="nav-drop">
         <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
@@ -83,7 +74,7 @@
            EDIT ME — the short introduction above the storefront.
            ================================================================ -->
       <div class="emporion-intro reveal" id="emporion-intro">
-        <p><strong>Purchases require an account.</strong> <a href="login.html">Sign in</a> to buy Favour or spend it here; the game itself stays free to play as a guest.</p>
+        <p>Online store currently disabled. Items can be purchased in-game.</p>
       </div>
     </div>
   </section>
@@ -94,16 +85,6 @@
 
         <div class="emporion-bar">
           <h2>Emporion of Olympus</h2>
-          <div class="emporion-balance">
-            <span class="emporion-balance-label">Your Favour</span>
-            <img src="./assets/emporion/ui/favour-placeholder.png" alt="">
-            <!-- Logged out this stays at 0. Logged in it is loaded from
-                 player_accounts under RLS, never from anything the browser
-                 could have been told to believe. -->
-            <span class="emporion-balance-value" id="emporion-balance-value">0</span>
-            <button type="button" class="emporion-balance-refresh"
-                    id="emporion-balance-refresh" hidden>Refresh</button>
-          </div>
         </div>
 
         <p class="emporion-notice" id="emporion-notice" role="status" hidden></p>

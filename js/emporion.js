@@ -688,9 +688,9 @@
   /* The action area is the only part of the pane that depends on who is
      looking. The item's own description is identical either way. */
   function buildAction(item) {
-    if (owned[item.id]) {
-      return el("div", "detail-owned", "Already yours");
-    }
+    return el("p", "detail-signin-text", "Online store currently disabled. Items can be purchased in-game.");
+
+    /*
 
     if (!identity) {
       var wrap = el("div", "detail-signin");
@@ -698,10 +698,10 @@
         wrap.appendChild(el("p", "detail-signin-text",
           "Buying Favour needs an account. Sign in — or create one — below"));
       } else {
-        wrap.appendChild(el("p", "detail-signin-text", "Sign in to Purchase"));
+        wrap.appendChild(el("p", "detail-signin-text", "Online store currently disabled. Items can be purchased in-game."));
       }
       var link = el("a", "btn btn-ghost btn-block", item.kind === "bundle" ? "Sign in or sign up" : "Sign in");
-      link.setAttribute("href", "login.html?next=emporion.html");
+      link.removeAttribute("href");
       wrap.appendChild(link);
       return wrap;
     }
@@ -723,7 +723,7 @@
 
     var holder = el("div", "detail-action");
     holder.appendChild(button);
-    return holder;
+    return holder; */
   }
 
   /* ---------------- buying a game item with Favour ----------------
