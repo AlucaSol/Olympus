@@ -99,7 +99,7 @@
 
   function updateNav() {
     document.querySelectorAll("[data-nav-account]").forEach(function (el) {
-      el.setAttribute("href", "emporium.html");
+      el.setAttribute("href", "emporion.html");
       el.setAttribute(
         "aria-label",
         signedIn ? "Account — signed in" : "Account — sign in"
